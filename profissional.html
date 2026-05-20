@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p‑SUS — Interface para Profissionais</title>
+  <link rel="stylesheet" href="profissional.css" />
+</head>
+<body>
+  <!-- INTERFACE PRINCIPAL -->
+  <div class="app" id="app">
+    <!-- Header com status -->
+    <header class="header">
+      <div class="status-bar">
+        <div class="status-info">
+          <span class="status-label">Status:</span>
+          <strong class="status-name" id="profName">👩‍⚕️ Dra. Aline</strong>
+        </div>
+        
+        <div class="status-toggle">
+          <button class="status-btn active" id="btnLivre" data-status="livre">
+            ✅ Livre
+          </button>
+          <button class="status-btn" id="btnOcupada" data-status="ocupada">
+            🔴 Ocupada
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="btnTheme" title="Modo noturno">🌙</button>
+          <button class="icon-btn" id="btnInfo" title="Avisos">💡</button>
+          <button class="icon-btn" id="btnEditName" title="Editar nome">✏️</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Container principal -->
+    <main class="container">
+      <!-- Aviso de segurança -->
+      <div class="alert">
+        <div class="alert-icon">⚡</div>
+        <div class="alert-text">
+          <strong>Ferramenta de apoio clínico.</strong> A decisão final é sempre do profissional.
+          <small>🔒 Não insira dados pessoais identificáveis. Em conformidade com a LGPD.</small>
+        </div>
+      </div>
+
+      <!-- Grid de acesso rápido -->
+      <div class="quick-grid">
+        <button class="quick-card" data-action="protocolos">
+          <div class="card-icon">📚</div>
+          <div class="card-title">Protocolos</div>
+          <div class="card-subtitle">Decisão Clínica Rápida</div>
+        </button>
+
+        <button class="quick-card" data-action="medicamentos">
+          <div class="card-icon">💊</div>
+          <div class="card-title">Medicamentos</div>
+          <div class="card-subtitle">Farmácia UBS</div>
+        </button>
+
+        <button class="quick-card" data-action="urgencia">
+          <div class="card-icon">🚨</div>
+          <div class="card-title">Urgência</div>
+          <div class="card-subtitle">CRIL</div>
+        </button>
+
+        <button class="quick-card" data-action="meuespaco">
+          <div class="card-icon">✏️</div>
+          <div class="card-title">Meu Espaço</div>
+          <div class="card-subtitle">Anotações</div>
+        </button>
+
+        <button class="quick-card" data-action="esus">
+          <div class="card-icon">👨‍⚕️</div>
+          <div class="card-title">Atendimento</div>
+          <div class="card-subtitle">e-SUS APS</div>
+        </button>
+      </div>
+
+      <!-- Área de conteúdo -->
+      <div class="content-area" id="contentArea">
+        <div class="content-empty">
+          <div class="empty-icon">🏥</div>
+          <h3>Pronto para atender! 👋</h3>
+          <p>Escolha uma opção acima para começar seu atendimento.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de informações -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <h3>💡 Informações Importantes</h3>
+        <ul class="info-list">
+          <li>🩺 <strong>Ferramenta de apoio:</strong> a decisão final é sempre do profissional.</li>
+          <li>🔒 <strong>LGPD:</strong> não insira dados pessoais identificáveis (nome, CPF, endereço).</li>
+          <li>📖 <strong>Baseado em:</strong> protocolos do Ministério da Saúde e OMS.</li>
+          <li>🚨 <strong>Urgência:</strong> integração simulada com CRIL.</li>
+        </ul>
+        <div class="modal-actions">
+          <button class="btn-close" id="btnCloseModal">✅ Entendi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="profissional.js"></script>
+</body>
+</html>
